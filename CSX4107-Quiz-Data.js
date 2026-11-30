@@ -2,12 +2,12 @@ const students = [
   {
     id: "6712040",
     name: "James Brown",
-    participation: 0,
-    quiz: 0,
-    midterm: 0,
-    final: 0,
-    project1: 0,
-    project2: 0,
+    participation: 20,
+    quiz: 10,
+    midterm: 20,
+    final: 15,
+    project1: 5,
+    project2: 5,
   },
   {
     id: "6712041",

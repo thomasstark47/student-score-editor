@@ -2,8 +2,14 @@ const tbody = document.getElementById("student-list");
 
 
 function calcTotal(student) {
-  return student.midterm + student.final;
+  return Number(student.participation) +
+         Number(student.quiz) +
+         Number(student.midterm) +
+         Number(student.final) +
+         Number(student.project1) +
+         Number(student.project2);
 }
+
 function calcGrade(total) {
     if(total >= 80){
         return "A";
@@ -26,12 +32,16 @@ const grade = calcGrade(total);
 
 const tr = document.createElement("tr");
 tr.innerHTML = `
-    <td>${student.id}</td>
-    <td>${student.name}</td>
-    <td class="editable" data-index="${index}" data-field="midterm">${student.midterm}</td>
-    <td class="editable" data-index="${index}" data-field="final">${student.final}</td>
-    <td>${total}</td>
-    <td>${grade}</td>
+      <td>${student.id}</td>
+      <td>${student.name}</td>
+      <td class="editable" data-index="${index}" data-field="participation">${student.participation}</td>
+      <td class="editable" data-index="${index}" data-field="quiz">${student.quiz}</td>
+      <td class="editable" data-index="${index}" data-field="midterm">${student.midterm}</td>
+      <td class="editable" data-index="${index}" data-field="final">${student.final}</td>
+      <td class="editable" data-index="${index}" data-field="project1">${student.project1}</td>
+      <td class="editable" data-index="${index}" data-field="project2">${student.project2}</td>
+      <td>${total}</td>
+      <td>${grade}</td>
 `;
 tbody.appendChild(tr);
 });
